@@ -1,0 +1,13 @@
+# Docker
+node_modules
+npm-debug.log
+dist
+
+# Prisma
+src/generated
+
+# Environment
+.env
+
+# Logs
+src/logs/*.log

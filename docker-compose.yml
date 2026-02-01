@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: etl_postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: etl_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - etl_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d etl_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  etl-ingest:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl_ingest
+    environment:
+      DATABASE_URL: "postgresql://user:password@postgres:5432/etl_db?schema=public"
+      OPENAQ_BASE_API_URL: "${OPENAQ_BASE_API_URL}"
+      OPEN_METEO_BASE_API_URL: "${OPEN_METEO_BASE_API_URL}"
+      X_API_KEY: "${X_API_KEY}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - etl_network
+    restart: unless-stopped
+    command: ["sh", "-c", "npx prisma db push --accept-data-loss && ts-node src/server_ingest.ts"]
+
+  etl-process:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl_process
+    environment:
+      DATABASE_URL: "postgresql://user:password@postgres:5432/etl_db?schema=public"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - etl_network
+    restart: unless-stopped
+    command: ["ts-node", "src/server_process.ts"]
+
+networks:
+  etl_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

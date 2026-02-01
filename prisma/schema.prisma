@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// Raw Layer (Ingest)
+// ==========================================
+
+model RawAirQuality {
+  id         BigInt   @id @default(autoincrement())
+  city       String
+  country    String?
+  station    String?
+  parameter  String
+  value      Float
+  unit       String
+  timestamp  DateTime
+  ingestedAt DateTime @default(now())
+
+  @@index([city, timestamp])
+  @@map("raw_air_quality")
+}
+
+model RawWeather {
+  id         BigInt   @id @default(autoincrement())
+  city       String
+  metric     String
+  value      Float
+  unit       String
+  timestamp  DateTime
+  ingestedAt DateTime @default(now())
+
+  @@index([city, timestamp])
+  @@map("raw_weather")
+}
+
+// ==========================================
+// Dimension Layer (Reference)
+// ==========================================
+
+model DimCity {
+  id       Int                  @id @default(autoincrement())
+  name     String               @unique
+  country  String
+  timezone String?
+  factsAir FactAirQuality[]
+  aggAir   AggAirQualityDaily[]
+
+  stations DimStation[]
+
+  @@map("dim_city")
+}
+
+model DimStation {
+  id     Int              @id @default(autoincrement())
+  name   String
+  cityId Int
+  facts  FactAirQuality[]
+
+  city DimCity @relation(fields: [cityId], references: [id])
+
+  @@unique([name, cityId]) // Added unique constraint for station name within a city
+  @@map("dim_station")
+}
+
+model DimMetric {
+  id       Int              @id @default(autoincrement())
+  name     String           @unique
+  unit     String
+  factsAir FactAirQuality[]
+
+  @@map("dim_metric")
+}
+
+// ==========================================
+// Fact Layer (Clean/Transform)
+// ==========================================
+
+model FactAirQuality {
+  id        BigInt   @id @default(autoincrement())
+  cityId    Int
+  stationId Int?
+  metricId  Int
+  timestamp DateTime
+  value     Float
+
+  city    DimCity     @relation(fields: [cityId], references: [id])
+  station DimStation? @relation(fields: [stationId], references: [id])
+  metric  DimMetric   @relation(fields: [metricId], references: [id])
+
+  @@unique([cityId, stationId, metricId, timestamp])
+  @@index([cityId, metricId, timestamp])
+  @@map("fact_air_quality")
+}
+
+// ==========================================
+// Aggregated Layer (Materialized Views/Tables)
+// ==========================================
+
+model AggAirQualityDaily {
+  id       BigInt   @id @default(autoincrement())
+  cityId   Int
+  date     DateTime @db.Date
+  avgValue Float
+  minValue Float
+  maxValue Float
+  count    Int
+
+  city DimCity @relation(fields: [cityId], references: [id])
+
+  @@unique([cityId, date])
+  @@map("agg_air_quality_daily")
+}

@@ -1,0 +1,44 @@
+2025-11-26T11:40:15.069Z [error]: Error fetching air quality for New York: AxiosError: Request failed with status code 410
+2025-11-26T11:40:15.071Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 410
+2025-11-26T11:40:15.690Z [error]: Error fetching air quality for Tokyo: AxiosError: Request failed with status code 410
+2025-11-26T11:40:15.698Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 410
+2025-11-26T11:40:16.100Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:40:16.191Z [error]: Failed to save weather data for Tokyo: Error: Connection terminated unexpectedly
+2025-11-26T11:40:16.251Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T11:40:16.391Z [error]: Failed to save weather data for New York: Error: Connection terminated unexpectedly
+2025-11-26T11:40:49.306Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 410
+2025-11-26T11:40:49.309Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 410
+2025-11-26T11:40:49.856Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:40:49.876Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T11:53:47.398Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 404
+2025-11-26T11:53:47.993Z [error]: Error fetching weather for Moscow: AxiosError: Request failed with status code 404
+2025-11-26T11:53:48.392Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 404
+2025-11-26T11:53:48.496Z [error]: Error fetching weather for London: AxiosError: Request failed with status code 404
+2025-11-26T11:54:30.756Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 401
+2025-11-26T11:54:30.759Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 401
+2025-11-26T11:54:31.311Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:54:31.320Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T11:56:24.916Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 401
+2025-11-26T11:56:24.918Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 401
+2025-11-26T11:56:25.628Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:56:25.646Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T11:57:11.479Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 401
+2025-11-26T11:57:11.511Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 401
+2025-11-26T11:57:12.030Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:57:12.042Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T11:58:31.967Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 401
+2025-11-26T11:58:31.996Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 401
+2025-11-26T11:58:32.542Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:58:32.547Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T11:58:44.405Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 422
+2025-11-26T11:58:44.408Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 422
+2025-11-26T11:58:45.006Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T11:58:45.007Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T12:00:00.902Z [error]: Error fetching air quality for London: AxiosError: Request failed with status code 422
+2025-11-26T12:00:00.931Z [error]: Error fetching air quality for Moscow: AxiosError: Request failed with status code 422
+2025-11-26T12:00:08.275Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T12:00:09.637Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
+2025-11-26T12:00:53.009Z [error]: Error fetching air quality for Moscow: TypeError: Cannot read properties of undefined (reading 'utc')
+2025-11-26T12:00:53.011Z [error]: Error fetching air quality for London: TypeError: Cannot read properties of undefined (reading 'utc')
+2025-11-26T12:00:53.743Z [error]: Failed to save weather data for London: Error: Connection terminated unexpectedly
+2025-11-26T12:00:53.752Z [error]: Failed to save weather data for Moscow: Error: Connection terminated unexpectedly
